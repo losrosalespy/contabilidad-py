@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Sistema contable para Paraguay — Ley N° 1034/83 y Ley N° 6380/19">
+  <meta name="theme-color" content="#00e5a0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ContaPY">
+  <title>ContaPY — Sistema Contable Paraguay</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+</head>
+<body>
+
+<div id="toast">✓ Registrado</div>
+<div id="offlineBar">⚡ Sin conexión — los datos se guardan localmente</div>
+
+<div class="install-banner" id="installBanner">
+  <div class="install-text">
+    <strong>📱 Instalar ContaPY</strong>
+    Agregá la app a tu pantalla de inicio
+  </div>
+  <button class="install-btn" onclick="installApp()">Instalar</button>
+  <span class="install-close" onclick="cerrarBanner()">✕</span>
+</div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="menu-btn" onclick="toggleDrawer()">☰</div>
+    <div class="app-name">Conta<span>PY</span></div>
+  </div>
+  <div class="empresa-chip" id="chipEmpresa">LOS ROSALES E.A.S.</div>
+</header>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<nav class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-logo">Conta<span>PY</span></div>
+    <div class="drawer-empresa" id="drawerEmpresa">LOS ROSALES E.A.S.</div>
+    <div style="margin-top:6px"><span class="badge bg" id="drawerRegimen">IRE SIMPLE</span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Panel</div>
+    <div class="nav-btn active" onclick="nav('dashboard',this,'dash')"><span class="nav-icon">◈</span>Dashboard</div>
+    <div class="nav-btn" onclick="nav('empresa',this)"><span class="nav-icon">⚙</span>Empresa & Régimen</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Libros Contables</div>
+    <div class="nav-btn" onclick="nav('diario',this,'diario')"><span class="nav-icon">📋</span>Libro Diario</div>
+    <div class="nav-btn" onclick="nav('mayor',this)"><span class="nav-icon">📊</span>Libro Mayor</div>
+    <div class="nav-btn" onclick="nav('inventario',this)"><span class="nav-icon">📦</span>Inventario</div>
+    <div class="nav-btn" onclick="nav('compras',this)"><span class="nav-icon">🛒</span>Libro Compras</div>
+    <div class="nav-btn" onclick="nav('ventas',this)"><span class="nav-icon">💰</span>Libro Ventas</div>
+    <div class="nav-btn" onclick="nav('caja',this)"><span class="nav-icon">💵</span>Libro Caja</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Tributario · DNIT</div>
+    <div class="nav-btn" onclick="nav('iva',this,'iva')"><span class="nav-icon">🧮</span>Liquidación IVA</div>
+    <div class="nav-btn" onclick="nav('ire',this)"><span class="nav-icon">📄</span>Liquidación IRE</div>
+    <div class="nav-btn" onclick="nav('calendario',this,'cal')"><span class="nav-icon">📅</span>Calendario Fiscal</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Societario · EAS</div>
+    <div class="nav-btn" onclick="nav('actas',this)"><span class="nav-icon">📜</span>Libro de Actas</div>
+    <div class="nav-btn" onclick="nav('acciones',this)"><span class="nav-icon">🏛</span>Accionistas</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Estados Financieros</div>
+    <div class="nav-btn" onclick="nav('balance',this)"><span class="nav-icon">⚖</span>Balance General</div>
+    <div class="nav-btn" onclick="nav('resultados',this)"><span class="nav-icon">📈</span>Estado Resultados</div>
+  </div>
+</nav>
+
+<main class="main" id="mainScroll">
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="ph">
+      <div class="ph-title">Dashboard</div>
+      <div class="ph-sub
